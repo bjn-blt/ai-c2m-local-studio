@@ -1,0 +1,28 @@
+{
+  "input": "assets/sample.ppm",
+  "input_type": "image",
+  "audio_input": "assets/sample.wav",
+  "duration_seconds": 3,
+  "fps": 24,
+  "width": 640,
+  "height": 360,
+  "video_filters": [
+    {
+      "name": "fade",
+      "type": "in",
+      "duration": 0.5
+    }
+  ],
+  "audio_filters": [
+    {
+      "name": "volume",
+      "gain": 0.4
+    },
+    {
+      "name": "fade",
+      "type": "out",
+      "start": 2.5,
+      "duration": 0.5
+    }
+  ]
+}

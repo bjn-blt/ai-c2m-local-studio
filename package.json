@@ -1,0 +1,78 @@
+{
+  "name": "ai-code-to-media-local-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A local creative coding studio for rendering animation, video, 3D, audio, diagrams and documents with optional AI assistance.",
+  "author": "Baizhan Baibolat",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0",
+    "npm": ">=10.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "studio": "node scripts/studio.mjs",
+    "studio:dev": "node scripts/studio.mjs --dev",
+    "format": "prettier --write frontend scripts desktop tests/e2e tests/desktop *.ts *.js *.cjs *.json",
+    "format:check": "prettier --check frontend scripts desktop tests/e2e tests/desktop *.ts *.js *.cjs *.json",
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build && node scripts/check-bundle.mjs",
+    "lint": "eslint frontend scripts tests/e2e tests/desktop desktop electron-builder.cjs vite.config.ts vitest.config.ts playwright.config.ts eslint.config.js --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium",
+    "licenses": "node scripts/licenses.mjs",
+    "licenses:check": "node scripts/licenses.mjs --check",
+    "benchmark": "node scripts/benchmark.mjs",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run licenses:check",
+    "desktop:prepare": "node scripts/prepare-desktop.mjs",
+    "desktop:dev": "electron desktop",
+    "desktop:test": "node --test desktop/*.test.cjs",
+    "desktop:pack": "npm run build && npm run desktop:prepare && electron-builder --config electron-builder.cjs --dir --win --x64 --publish never && npm run desktop:verify",
+    "desktop:dist": "npm run desktop:pack && electron-builder --config electron-builder.cjs --prepackaged release/win-unpacked --win --x64 --publish never",
+    "desktop:verify": "node scripts/verify-desktop.mjs",
+    "desktop:smoke": "node tests/desktop/packaged-smoke.mjs"
+  },
+  "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@motion-canvas/2d": "^3.17.2",
+    "@motion-canvas/core": "^3.17.2",
+    "esbuild": "^0.25.12",
+    "lucide-react": "^0.468.0",
+    "monaco-editor": "^0.52.2",
+    "p5": "^1.11.13",
+    "pdfjs-dist": "^6.4.299",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.186.1",
+    "tone": "^15.1.22"
+  },
+  "overrides": {
+    "minimatch@^9": "11.0.31",
+    "minimatch@^10": "11.0.31",
+    "tar@^7": "8.2.3",
+    "app-builder-lib": {
+      "semver": "7.8.6"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0",
+    "eslint": "^10.13.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^6.4.6",
+    "vitest": "^5.0.5"
+  }
+}

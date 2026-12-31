@@ -1,0 +1,58 @@
+{
+  "api_version": 1,
+  "id": "p5",
+  "name": "p5.js",
+  "version": "0.1.0",
+  "license": "LGPL-2.1",
+  "language": "javascript",
+  "input_extension": ".js",
+  "output_extension": ".html",
+  "output_mime": "text/html",
+  "executable": "{python}",
+  "args": [
+    "{plugin_dir}/render.py",
+    "{input}",
+    "{output}"
+  ],
+  "required_paths": [
+    "{plugin_dir}/../../node_modules/p5/lib/p5.min.js",
+    "{plugin_dir}/project_assets.py"
+  ],
+  "timeout_seconds": 30,
+  "installation": "Requires the p5 npm dependency installed with npm install.",
+  "template": "function setup() {\n  createCanvas(640, 400);\n}\n\nfunction draw() {\n  background(8);\n  translate(width / 2, height / 2);\n  noFill();\n  stroke(255);\n  for (let i = 0; i < 12; i++) {\n    rotate(PI / 6);\n    ellipse(100, 0, 160 + sin(frameCount * 0.02) * 30, 60);\n  }\n}\n",
+  "live_preview": true,
+  "dependency_version_file": "{plugin_dir}/../../node_modules/p5/package.json",
+  "input_extensions": [
+    ".js"
+  ],
+  "asset_extensions": [
+    ".js",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".svg",
+    ".avif",
+    ".bmp",
+    ".json",
+    ".csv",
+    ".txt",
+    ".ttf",
+    ".otf",
+    ".woff",
+    ".woff2",
+    ".mp4",
+    ".webm",
+    ".wav",
+    ".mp3",
+    ".ogg",
+    ".m4a",
+    ".vert",
+    ".frag",
+    ".glsl"
+  ],
+  "file_guidance": "Classic global-mode JavaScript with preload/setup/draw. Local paths in loadImage, loadJSON, loadStrings, loadTable, loadFont, loadBytes, loadShader, createVideo and createAudio are embedded automatically. studioAsset(path) returns an embedded URL; studioInclude(path) explicitly loads a classic .js helper. Paths resolve beside the entrypoint. Literal references are packaged; declare computed paths in project-root p5.assets.json as {\"files\":[\"assets/example.png\"]}. Unreferenced project files are excluded. No ES-module imports or p5.sound add-on is bundled.",
+  "api_guidance": " File workflow: Classic global-mode JavaScript with preload/setup/draw. Local paths in loadImage, loadJSON, loadStrings, loadTable, loadFont, loadBytes, loadShader, createVideo and createAudio are embedded automatically. studioAsset(path) returns an embedded URL; studioInclude(path) explicitly loads a classic .js helper. Paths resolve beside the entrypoint. Literal references are packaged; declare computed paths in project-root p5.assets.json as {\"files\":[\"assets/example.png\"]}. Unreferenced project files are excluded. No ES-module imports or p5.sound add-on is bundled."
+}

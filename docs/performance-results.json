@@ -1,0 +1,41 @@
+{
+  "context": {
+    "measuredAt": "2026-10-28T18:31:53.191Z",
+    "os": "win32 10.0.26300 x64",
+    "cpu": "AMD Ryzen 7 7445HS w/ Radeon 740M Graphics     ",
+    "logicalCpus": 12,
+    "ramGiB": 15.2,
+    "node": "v24.20.0",
+    "packageVersion": "0.1.0"
+  },
+  "results": {
+    "backendStartupMs": 883.36,
+    "health": {
+      "count": 30,
+      "medianMs": 15,
+      "p95Ms": 16.87
+    },
+    "engineDiscovery": {
+      "count": 5,
+      "medianMs": 30.17,
+      "p95Ms": 438.87
+    },
+    "projectList": {
+      "count": 30,
+      "medianMs": 15.32,
+      "p95Ms": 16.65
+    },
+    "svgRenderWith20msPolling": {
+      "count": 5,
+      "medianMs": 132.04,
+      "p95Ms": 139.34
+    },
+    "browserDomContentLoaded": {
+      "count": 5,
+      "medianMs": 158.39,
+      "p95Ms": 270.43
+    },
+    "productionBytes": 13468487,
+    "backendRssBytes": 72572928
+  }
+}

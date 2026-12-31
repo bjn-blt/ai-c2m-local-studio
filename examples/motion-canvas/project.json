@@ -1,0 +1,5 @@
+{
+  "name": "Motion Canvas · orbit study",
+  "engine": "motion-canvas",
+  "entrypoint": "main.tsx"
+}

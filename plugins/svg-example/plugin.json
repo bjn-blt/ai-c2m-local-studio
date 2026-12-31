@@ -1,0 +1,20 @@
+{
+  "api_version": 1,
+  "id": "svg-example",
+  "name": "Example SVG generator",
+  "version": "1.0.0",
+  "license": "MIT",
+  "language": "json",
+  "input_extension": ".json",
+  "output_extension": ".svg",
+  "output_mime": "image/svg+xml",
+  "executable": "{python}",
+  "args": [
+    "{plugin_dir}/render.py",
+    "{input}",
+    "{output}"
+  ],
+  "timeout_seconds": 15,
+  "installation": "Uses the studio's Python interpreter.",
+  "template": "{\n  \"title\": \"Hello, creative code\",\n  \"background\": \"#080808\",\n  \"accent\": \"#ffffff\"\n}\n"
+}

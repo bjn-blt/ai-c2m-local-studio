@@ -1,0 +1,63 @@
+{
+  "api_version": 1,
+  "id": "ffmpeg",
+  "name": "FFmpeg",
+  "version": "1.0.0",
+  "license": "LGPL-2.1-or-later OR GPL-2.0-or-later OR GPL-3.0-or-later",
+  "language": "json",
+  "input_extension": ".json",
+  "output_extension": ".mp4",
+  "output_mime": "video/mp4",
+  "executable": "{python}",
+  "template_files": {
+    "assets/sample.ppm": "assets/sample.ppm",
+    "assets/sample.wav": "assets/sample.wav"
+  },
+  "args": [
+    "-u",
+    "{plugin_dir}/render.py",
+    "{input}",
+    "{output}"
+  ],
+  "timeout_seconds": 180,
+  "installation": "Install FFmpeg separately or the optional imageio-ffmpeg wheel; configure STUDIO_FFMPEG_BIN. See docs/engines/FFMPEG.md.",
+  "template": "{\n  \"input\": \"assets/sample.ppm\",\n  \"input_type\": \"image\",\n  \"audio_input\": \"assets/sample.wav\",\n  \"duration_seconds\": 3,\n  \"fps\": 24,\n  \"width\": 640,\n  \"height\": 360,\n  \"video_filters\": [\n    {\n      \"name\": \"fade\",\n      \"type\": \"in\",\n      \"duration\": 0.5\n    }\n  ],\n  \"audio_filters\": [\n    {\n      \"name\": \"volume\",\n      \"gain\": 0.4\n    },\n    {\n      \"name\": \"fade\",\n      \"type\": \"out\",\n      \"start\": 2.5,\n      \"duration\": 0.5\n    }\n  ]\n}\n",
+  "api_guidance": "Write a JSON FFmpeg workflow using actual project-relative input assets. Fields: input, input_type (image/video/audio), optional audio_input, duration_seconds, start_seconds, fps,width,height,sample_rate,channels,video_filters,audio_filters. video_filters are structured name objects: hflip,vflip,negate,grayscale,crop(width,height,x,y),transpose(direction clockwise/counterclockwise),fade(type in/out,start,duration). audio_filters: volume(gain 0..4),tempo(factor .5..2),fade. No shell commands or raw filter strings. MP4 uses H.264; WebM uses VP9; WAV needs audio input; GIF uses a generated palette. File workflow: JSON workflow. Import image, video and audio first, then use project-root-relative input/audio_input paths, including when the workflow is in a subfolder. Media formats/codecs depend on the installed FFmpeg build. Assets are preserved as binary files; the JSON is the editable entrypoint.",
+  "output_formats": {
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".wav": "audio/wav",
+    ".gif": "image/gif"
+  },
+  "dependency_probe": [
+    "{python}",
+    "{plugin_dir}/render.py",
+    "--check"
+  ],
+  "required_paths": [
+    "{plugin_dir}/render.py"
+  ],
+  "input_extensions": [
+    ".json"
+  ],
+  "asset_extensions": [
+    ".mp4",
+    ".webm",
+    ".mov",
+    ".mkv",
+    ".avi",
+    ".wav",
+    ".mp3",
+    ".ogg",
+    ".flac",
+    ".m4a",
+    ".aac",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".ppm"
+  ],
+  "file_guidance": "JSON workflow. Import image, video and audio first, then use project-root-relative input/audio_input paths, including when the workflow is in a subfolder. Media formats/codecs depend on the installed FFmpeg build. Assets are preserved as binary files; the JSON is the editable entrypoint."
+}

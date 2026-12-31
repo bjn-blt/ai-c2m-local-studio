@@ -1,0 +1,18 @@
+{
+  "api_version": 1,
+  "id": "sdk-node-example",
+  "name": "Node SVG SDK example",
+  "version": "1.0.0",
+  "license": "MIT",
+  "language": "json",
+  "input_extension": ".json",
+  "output_extension": ".svg",
+  "output_mime": "image/svg+xml",
+  "adapter": {"runtime": "node", "file": "adapter.mjs"},
+  "modes": ["default", "draft"],
+  "required_paths": ["{plugin_dir}/adapter.mjs"],
+  "timeout_seconds": 15,
+  "installation": "Requires Node.js on PATH; no npm dependencies.",
+  "template": "{\n  \"title\": \"A plugin, a common preview\"\n}\n",
+  "permissions": ["native-execution", "project-files"]
+}

@@ -1,0 +1,247 @@
+.ai-panel {
+  width: 360px;
+  min-width: 260px;
+  max-width: 60vw;
+  resize: horizontal;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  background: #0b0b0b;
+  border-left: 1px solid #303030;
+  color: #eee;
+}
+.ai-panel .panel-heading {
+  flex-shrink: 0;
+}
+.ai-model,
+.ai-options,
+.ai-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ai-model {
+  padding: 10px;
+  border-bottom: 1px solid #282828;
+}
+.ai-model select {
+  min-width: 0;
+  flex: 1;
+}
+.ai-model input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+.ai-mode {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 8px 10px 0;
+}
+.ai-mode button[aria-pressed='true'] {
+  background: #eee;
+  color: #111;
+  border-color: #eee;
+}
+.ai-mode span {
+  margin-left: auto;
+  color: #aaa;
+  font-size: 10px;
+}
+.ai-panel select,
+.ai-model input,
+.ai-provider input {
+  background: #151515;
+  color: #eee;
+  border: 1px solid #444;
+  padding: 5px;
+  min-width: 0;
+}
+.ai-external-notice {
+  border: 1px solid #444;
+  margin: 10px;
+  padding: 9px;
+  color: #ccc;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ai-external-notice strong {
+  color: #fff;
+  font-weight: 500;
+}
+.ai-key-status {
+  color: #aaa;
+  font-size: 10px;
+  line-height: 1.5;
+  margin: 7px 0;
+}
+.ai-provider .ai-remember {
+  flex-direction: row;
+  align-items: flex-start;
+  line-height: 1.5;
+}
+.ai-remember input {
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: #eee;
+}
+.ai-generation {
+  padding-top: 6px;
+}
+.ai-panel button {
+  color: #eee;
+  background: #151515;
+  border: 1px solid #444;
+  padding: 5px 8px;
+  font: inherit;
+  cursor: pointer;
+}
+.ai-messages {
+  flex: 1;
+  min-height: 100px;
+  overflow: auto;
+  padding: 12px;
+}
+.ai-message {
+  margin-bottom: 18px;
+}
+.ai-message strong,
+.ai-review > strong {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #aaa;
+}
+.ai-message pre,
+.ai-review pre {
+  font:
+    12px/1.5 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #eee;
+}
+.ai-note,
+.ai-error {
+  margin: 10px 12px;
+  line-height: 1.5;
+  color: #aaa;
+}
+.ai-error {
+  color: #f2f2f2;
+  border-left: 2px solid #aaa;
+  padding-left: 8px;
+}
+.ai-compose,
+.ai-review {
+  border-top: 1px solid #303030;
+  padding: 10px;
+}
+.ai-options {
+  flex-wrap: wrap;
+  color: #aaa;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.ai-options label,
+.ai-files label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ai-panel input[type='checkbox'] {
+  accent-color: #eee;
+}
+.ai-compose textarea {
+  width: 100%;
+  min-height: 72px;
+  resize: vertical;
+  background: #151515;
+  color: #eee;
+  border: 1px solid #444;
+  padding: 8px;
+  font: inherit;
+}
+.ai-actions {
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.ai-review {
+  max-height: 45%;
+  overflow: auto;
+}
+.ai-review p {
+  color: #aaa;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ai-review summary {
+  font:
+    11px/1.6 Consolas,
+    monospace;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+.ai-versions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ai-versions > div {
+  min-width: 0;
+  background: #171717;
+  padding: 7px;
+}
+.ai-versions span {
+  color: #aaa;
+  font-size: 10px;
+}
+.ai-versions pre {
+  max-height: 160px;
+  overflow: auto;
+}
+.ai-panel button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ai-provider {
+  padding: 8px 10px;
+  border-bottom: 1px solid #282828;
+  color: #aaa;
+  font-size: 11px;
+}
+.ai-provider label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0;
+}
+.ai-provider summary,
+.ai-files summary,
+.ai-review summary {
+  cursor: pointer;
+}
+.ai-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+.ai-quick button {
+  font-size: 11px;
+}
+.ai-files {
+  font-size: 11px;
+  color: #aaa;
+  margin-bottom: 8px;
+  max-height: 160px;
+  overflow: auto;
+}
+.ai-files label {
+  padding: 3px 0;
+  overflow-wrap: anywhere;
+}
+.ai-files p {
+  margin: 5px 0;
+}

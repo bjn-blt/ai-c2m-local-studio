@@ -1,0 +1,15 @@
+{
+  "securityLevel": "strict",
+  "theme": "base",
+  "themeVariables": {
+    "background": "#000000",
+    "primaryColor": "#151515",
+    "primaryTextColor": "#ffffff",
+    "primaryBorderColor": "#777777",
+    "lineColor": "#b0b0b0",
+    "secondaryColor": "#202020",
+    "tertiaryColor": "#111111",
+    "fontFamily": "sans-serif"
+  },
+  "flowchart": {"htmlLabels": false}
+}

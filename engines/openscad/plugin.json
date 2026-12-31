@@ -1,0 +1,49 @@
+{
+  "api_version": 1,
+  "id": "openscad",
+  "name": "OpenSCAD",
+  "version": "1.0.0",
+  "license": "GPL-2.0-or-later",
+  "language": "plaintext",
+  "input_extension": ".scad",
+  "output_extension": ".stl",
+  "output_mime": "model/stl",
+  "executable": "{python}",
+  "args": [
+    "-u",
+    "{plugin_dir}/render.py",
+    "{input}",
+    "{output}"
+  ],
+  "timeout_seconds": 120,
+  "installation": "Install OpenSCAD separately and add it to PATH or configure STUDIO_OPENSCAD_BIN. See docs/engines/OPENSCAD.md.",
+  "template": "$fn = 64;\ndifference() {\n  sphere(r = 25);\n  cube([36, 36, 60], center = true);\n}\n",
+  "required_paths": [
+    "{plugin_dir}/render.py"
+  ],
+  "dependency_probe": [
+    "{python}",
+    "{plugin_dir}/render.py",
+    "--check"
+  ],
+  "output_formats": {
+    ".stl": "model/stl",
+    ".3mf": "model/3mf",
+    ".png": "image/png"
+  },
+  "api_guidance": "Write ordinary OpenSCAD source using modules, parameters, and CSG operations. STL is default; 3MF and PNG exports are also available. Use local imports. Lower $fn for fast drafts; raise for export quality. Do not wrap source in JSON or shell commands. File workflow: OpenSCAD source with include/use helpers and explicit import()/surface() for local geometry, vector or heightmap assets. Paths resolve beside the source file. Supported native imports depend on the installed OpenSCAD version. STL/3MF/PNG outputs remain separate from source files.",
+  "input_extensions": [
+    ".scad"
+  ],
+  "asset_extensions": [
+    ".scad",
+    ".stl",
+    ".off",
+    ".dxf",
+    ".svg",
+    ".3mf",
+    ".dat",
+    ".png"
+  ],
+  "file_guidance": "OpenSCAD source with include/use helpers and explicit import()/surface() for local geometry, vector or heightmap assets. Paths resolve beside the source file. Supported native imports depend on the installed OpenSCAD version. STL/3MF/PNG outputs remain separate from source files."
+}

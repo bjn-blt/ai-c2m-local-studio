@@ -1,0 +1,62 @@
+{
+  "api_version": 1,
+  "id": "manim",
+  "name": "Manim Community",
+  "version": "1.0.0",
+  "license": "MIT",
+  "language": "python",
+  "input_extension": ".py",
+  "output_extension": ".mp4",
+  "output_mime": "video/mp4",
+  "output_formats": {
+    ".mp4": "video/mp4",
+    ".png": "image/png",
+    ".gif": "image/gif"
+  },
+  "executable": "{python}",
+  "args": [
+    "-u",
+    "{plugin_dir}/render.py",
+    "{input}",
+    "{output}"
+  ],
+  "required_paths": [
+    "{plugin_dir}/render.py"
+  ],
+  "dependency_probe": [
+    "{python}",
+    "{plugin_dir}/render.py",
+    "--check"
+  ],
+  "timeout_seconds": 600,
+  "installation": "Install Manim Community separately. See docs/engines/MANIM.md. Configure STUDIO_MANIM_PYTHON for an isolated environment.",
+  "template": "\"\"\"A black-and-white Manim scene. No LaTeX installation required.\"\"\"\nfrom manim import *\n\n\nclass StudioScene(Scene):\n    def construct(self):\n        self.camera.background_color = BLACK\n        title = Text(\"From code to motion\", font_size=38, color=WHITE).to_edge(UP)\n        circle = Circle(radius=1.45, color=WHITE, stroke_width=3)\n        square = Square(side_length=2.9, color=WHITE, stroke_width=3)\n        dot = Dot(circle.point_at_angle(0), color=WHITE)\n        self.play(FadeIn(title), Create(circle), run_time=1)\n        self.play(MoveAlongPath(dot, circle), run_time=1.5, rate_func=linear)\n        self.play(FadeOut(dot), Transform(circle, square), run_time=1)\n        self.wait(0.5)\n",
+  "template_files": {
+    "manim.settings.json": "manim.settings.json"
+  },
+  "api_guidance": "Write ordinary Manim Community Python. Define a Scene subclass (the starter is StudioScene); render selected scene via manim.settings.json. Cairo is used headlessly. Text/shapes work without LaTeX; Tex/MathTex require separately installed LaTeX. Use play() or wait() to produce video. Prefer black backgrounds and white geometry/text. Do not run external commands. File workflow: Python Scene entrypoint, with local Python helpers, images, SVG, audio and data read through Manim/Python APIs. Relative asset paths use the scene folder. manim.settings.json beside the scene overrides the project-root settings file. Fonts and LaTeX depend on installed native libraries.",
+  "cleanup_args": [
+    "-u",
+    "{plugin_dir}/render.py",
+    "--cleanup",
+    "{output}"
+  ],
+  "input_extensions": [
+    ".py"
+  ],
+  "asset_extensions": [
+    ".py",
+    ".json",
+    ".csv",
+    ".svg",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".wav",
+    ".mp3",
+    ".ttf",
+    ".otf"
+  ],
+  "file_guidance": "Python Scene entrypoint, with local Python helpers, images, SVG, audio and data read through Manim/Python APIs. Relative asset paths use the scene folder. manim.settings.json beside the scene overrides the project-root settings file. Fonts and LaTeX depend on installed native libraries."
+}

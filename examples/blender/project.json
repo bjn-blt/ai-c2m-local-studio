@@ -1,0 +1,5 @@
+{
+  "name": "Blender Python example",
+  "engine": "blender",
+  "entrypoint": "main.py"
+}

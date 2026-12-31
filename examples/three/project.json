@@ -1,0 +1,5 @@
+{
+  "name": "Three.js · geometric study",
+  "engine": "three",
+  "entrypoint": "main.js"
+}

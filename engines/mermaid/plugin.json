@@ -1,0 +1,45 @@
+{
+  "api_version": 1,
+  "id": "mermaid",
+  "name": "Mermaid",
+  "version": "1.0.0",
+  "license": "MIT",
+  "language": "plaintext",
+  "input_extension": ".mmd",
+  "output_extension": ".svg",
+  "output_mime": "image/svg+xml",
+  "executable": "{python}",
+  "args": [
+    "-u",
+    "{plugin_dir}/render.py",
+    "{input}",
+    "{output}"
+  ],
+  "required_paths": [
+    "{plugin_dir}/render.py",
+    "{plugin_dir}/mermaid-config.json",
+    "{plugin_dir}/puppeteer-config.json"
+  ],
+  "timeout_seconds": 60,
+  "installation": "Install Mermaid CLI and configure a local Chromium browser. See docs/engines/MERMAID.md.",
+  "template": "flowchart LR\n    A[Write code] --> B[Render locally]\n    B --> C[Preview and export]\n",
+  "api_guidance": "Write native Mermaid syntax such as flowchart, sequenceDiagram, classDiagram, stateDiagram-v2, or erDiagram. No Markdown fences. Renderer applies a black-and-white strict theme; HTML labels are disabled. Browser networking is blocked. SVG is default; PNG/PDF also supported. File workflow: Plain Mermaid diagram source in .mmd or .mermaid, without Markdown fences. JSON files may be edited as supporting data; the adapter uses its maintained CLI configuration. Remote diagram images are not packaged into the result.",
+  "output_formats": {
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".pdf": "application/pdf"
+  },
+  "dependency_probe": [
+    "{python}",
+    "{plugin_dir}/render.py",
+    "--check"
+  ],
+  "input_extensions": [
+    ".mmd",
+    ".mermaid"
+  ],
+  "asset_extensions": [
+    ".json"
+  ],
+  "file_guidance": "Plain Mermaid diagram source in .mmd or .mermaid, without Markdown fences. JSON files may be edited as supporting data; the adapter uses its maintained CLI configuration. Remote diagram images are not packaged into the result."
+}

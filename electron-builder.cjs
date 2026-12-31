@@ -1,0 +1,30 @@
+module.exports = {
+  appId: 'com.aic2m.studio',
+  productName: 'AI C2M Studio',
+  directories: { app: 'desktop', output: 'release', buildResources: 'desktop' },
+  files: ['main.cjs', 'lib.cjs', 'package.json', 'icon.ico', '!node_modules{,/**/*}'],
+  extraResources: [
+    { from: 'desktop-build/studio', to: 'studio' },
+    { from: 'desktop-build/studio/node_modules', to: 'studio/node_modules', filter: ['**/*'] },
+    { from: 'desktop-build/runtime', to: 'runtime' },
+  ],
+  asar: true,
+  npmRebuild: false,
+  compression: 'normal',
+  win: {
+    target: [{ target: 'nsis', arch: ['x64'] }],
+    icon: 'desktop/icon.ico',
+    signAndEditExecutable: true,
+  },
+  nsis: {
+    oneClick: false,
+    perMachine: false,
+    allowElevation: false,
+    allowToChangeInstallationDirectory: true,
+    createDesktopShortcut: true,
+    createStartMenuShortcut: true,
+    shortcutName: 'AI C2M Studio',
+    deleteAppDataOnUninstall: false,
+    artifactName: 'AI-C2M-Studio-Setup-${version}-${arch}.${ext}',
+  },
+};

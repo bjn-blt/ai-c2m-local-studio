@@ -1,0 +1,11 @@
+{
+  "name": "ai-c2m-studio-desktop",
+  "productName": "AI C2M Studio",
+  "version": "0.1.0",
+  "description": "Local creative coding studio",
+  "author": "Baizhan Baibolat",
+  "license": "MIT",
+  "main": "main.cjs",
+  "dependencies": {},
+  "private": true
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+.venv
+.tools
+studio-data
+playwright-report
+test-results
+desktop-build
+release
+package-lock.json

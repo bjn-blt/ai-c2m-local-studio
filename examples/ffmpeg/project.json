@@ -1,0 +1,5 @@
+{
+  "name": "FFmpeg example",
+  "engine": "ffmpeg",
+  "entrypoint": "main.json"
+}

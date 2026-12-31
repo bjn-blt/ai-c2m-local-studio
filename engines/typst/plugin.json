@@ -1,0 +1,55 @@
+{
+  "api_version": 1,
+  "id": "typst",
+  "name": "Typst",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "language": "plaintext",
+  "input_extension": ".typ",
+  "output_extension": ".pdf",
+  "output_mime": "application/pdf",
+  "executable": "{python}",
+  "args": [
+    "-u",
+    "{plugin_dir}/render.py",
+    "{input}",
+    "{output}"
+  ],
+  "timeout_seconds": 60,
+  "installation": "Install Typst separately or the optional typst Python wheel; configure STUDIO_TYPST_BIN/STUDIO_TYPST_PYTHON. See docs/engines/TYPST.md.",
+  "template": "#set page(width: 160mm, height: 100mm)\n#set text(size: 20pt)\n= Hello, Typst\n\nA document created with code.\n",
+  "api_guidance": "Write standard Typst source. Use #set page and #set text; source imports/assets are relative to the project. PDF preserves all pages; PNG/SVG export the first page. Prefer local bundled or system fonts and avoid remote package imports unless requested. File workflow: Typst source and imports with local images, data, bibliography and fonts. Relative imports resolve beside each Typst file; / paths resolve from the project root, including when the entrypoint is nested. PDF preserves all pages; PNG/SVG export page one. Use native Typst font configuration for custom fonts.",
+  "output_formats": {
+    ".pdf": "application/pdf",
+    ".svg": "image/svg+xml",
+    ".png": "image/png"
+  },
+  "dependency_probe": [
+    "{python}",
+    "{plugin_dir}/render.py",
+    "--check"
+  ],
+  "required_paths": [
+    "{plugin_dir}/render.py"
+  ],
+  "input_extensions": [
+    ".typ"
+  ],
+  "asset_extensions": [
+    ".typ",
+    ".svg",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".csv",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".bib",
+    ".ttf",
+    ".otf"
+  ],
+  "file_guidance": "Typst source and imports with local images, data, bibliography and fonts. Relative imports resolve beside each Typst file; / paths resolve from the project root, including when the entrypoint is nested. PDF preserves all pages; PNG/SVG export page one. Use native Typst font configuration for custom fonts."
+}

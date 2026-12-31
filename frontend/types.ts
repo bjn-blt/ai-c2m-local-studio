@@ -1,0 +1,51 @@
+import type { Artifact as PreviewArtifact } from './preview';
+export type Engine = {
+  id: string;
+  name: string;
+  language: string;
+  available: boolean;
+  enabled: boolean;
+  installation: string;
+  input_extension: string;
+  input_extensions?: string[];
+  asset_extensions?: string[];
+  file_guidance?: string;
+  output_extension: string;
+  output_mime: string;
+  version: string | null;
+  adapter_version?: string;
+  detail: string;
+  kind: string;
+  managed_registration?: boolean;
+  formats: Record<string, string>;
+  modes: string[];
+  live_preview: boolean;
+  api_guidance?: string;
+  docker?: { image: string };
+  docker_status?: { available: boolean; detail: string } | null;
+};
+export type Project = {
+  id: string;
+  name: string;
+  engine: string;
+  entrypoint: string;
+  last_opened?: number;
+  created?: number;
+  settings?: { trusted_native?: boolean; format?: string; mode?: string };
+};
+export type Artifact = PreviewArtifact & {
+  job_id?: string;
+  created?: number;
+  preview_capability?: string;
+};
+export type Job = {
+  id: string;
+  project_id: string;
+  status: string;
+  log: string;
+  artifact: Artifact | null;
+  artifacts?: Artifact[];
+  created: number;
+  preview_error?: string;
+};
+export type Buffer = { content: string; saved: string; revision?: string };

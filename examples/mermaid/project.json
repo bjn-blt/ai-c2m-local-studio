@@ -1,0 +1,5 @@
+{
+  "name": "Mermaid example",
+  "engine": "mermaid",
+  "entrypoint": "main.mmd"
+}

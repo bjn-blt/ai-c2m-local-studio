@@ -1,0 +1,5 @@
+{
+  "name": "OpenSCAD example",
+  "engine": "openscad",
+  "entrypoint": "main.scad"
+}

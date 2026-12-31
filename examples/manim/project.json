@@ -1,0 +1,5 @@
+{
+  "name": "Manim Community example",
+  "engine": "manim",
+  "entrypoint": "main.py"
+}

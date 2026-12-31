@@ -1,0 +1,8 @@
+{
+  "api_version": 1,
+  "id": "plain-note-viewer",
+  "name": "Plain note viewer",
+  "mime_types": ["application/x-c2m-note"],
+  "extensions": [".c2mnote"],
+  "file": "viewer.html"
+}
