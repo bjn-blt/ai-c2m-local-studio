@@ -1,4 +1,4 @@
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Page } from './studio-test';
 
 const headers = { 'X-Studio-Request': '1' };
 async function fixture(request: APIRequestContext, id: string, extension: string, bytes: Buffer) {
@@ -199,14 +199,18 @@ for (const kind of ['plugin', 'model'] as const) {
     try {
       await open(page, project.name);
       await started;
-      const failed = page.waitForEvent('requestfailed', {
-        predicate: (value) => value.url().endsWith(job.artifact.url),
-        timeout: 5000,
-      });
-      await page.getByRole('button', { name: 'Toggle preview', exact: true }).click();
-      await expect(page.locator('.preview-pane')).toHaveCount(0);
-      release();
-      expect((await failed).failure()?.errorText).toMatch(/aborted|cancelled/i);
+      const [failed] = await Promise.all([
+        page.waitForEvent('requestfailed', {
+          predicate: (value) => value.url().endsWith(job.artifact.url),
+          timeout: 30000,
+        }),
+        (async () => {
+          await page.getByRole('button', { name: 'Toggle preview', exact: true }).click();
+          await expect(page.locator('.preview-pane')).toHaveCount(0);
+          release();
+        })(),
+      ]);
+      expect(failed.failure()?.errorText).toMatch(/aborted|cancelled/i);
     } finally {
       release();
       await page.unroute(pattern);

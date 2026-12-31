@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { documentEnd, test, expect } from './studio-test';
 
 test('browser refresh protects unsaved source and stops warning once all drafts are saved', async ({
   page,
@@ -25,7 +25,7 @@ test('browser refresh protects unsaved source and stops warning once all drafts 
   await expect(page.locator('.monaco-editor')).toBeVisible();
   await page.getByRole('checkbox', { name: 'Autosave', exact: true }).uncheck();
   await page.locator('.monaco-editor textarea').focus();
-  await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta' : 'Control'}+End`);
+  await page.keyboard.press(documentEnd);
   await page.keyboard.insertText('// DRAFT_RETAINED_AFTER_CANCELLED_RELOAD');
   await expect(page.locator('.project-title')).toContainText('●');
   expect(await readSource()).not.toContain('DRAFT_RETAINED_AFTER_CANCELLED_RELOAD');

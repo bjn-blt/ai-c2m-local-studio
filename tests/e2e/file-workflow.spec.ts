@@ -1,4 +1,4 @@
-import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
+import { documentEnd, test, expect, type APIRequestContext, type Page } from './studio-test';
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -114,7 +114,7 @@ test('entrypoint and folder moves preserve source, and dirty drafts block moves 
     .poll(async () => (await (await request.get(`/api/projects/${p.id}`)).json()).entrypoint)
     .toBe('animation/alternate.js');
   await page.locator('.monaco-editor textarea').focus();
-  await page.keyboard.press(`${control}+End`);
+  await page.keyboard.press(documentEnd);
   await page.keyboard.insertText('// UNSAVED_DRAFT');
   await (
     await actions(page, 'animation/alternate.js')
@@ -395,7 +395,7 @@ test('pending navigation and file deletion keep dialogs isolated, and late proje
   await page.getByRole('button', { name: new RegExp(b.name) }).click();
   await expect(page.locator('.project-title')).toHaveText(b.name);
   await page.locator('.monaco-editor textarea').focus();
-  await page.keyboard.press(`${control}+End`);
+  await page.keyboard.press(documentEnd);
   await page.keyboard.insertText('// B_NEW_DRAFT');
   const completedDelete = page.waitForResponse(
     (response) =>

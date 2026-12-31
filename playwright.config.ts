@@ -1,5 +1,4 @@
-import { defineConfig, devices } from '@playwright/test';
-import { resolve } from 'node:path';
+import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -7,22 +6,23 @@ export default defineConfig({
   workers: 1,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  timeout: 60000,
-  expect: { timeout: 15000 },
+  timeout: process.env.CI ? 120000 : 60000,
+  expect: { timeout: process.env.CI ? 30000 : 15000 },
   reporter: process.env.CI
     ? [['github'], ['html', { open: 'never' }]]
     : [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:8766',
-    trace: 'retain-on-failure',
+    // Avoid recording large canvas previews on every software-rendered CI run.
+    trace: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: process.env.CI ? 'on-first-retry' : 'retain-on-failure',
   },
   projects: [
     {
       name: 'chromium',
       use: {
-        ...devices['Desktop Chrome'],
+        // Monaco derives shortcuts from the UA. Let Chromium report its host OS.
+        browserName: 'chromium',
         viewport: { width: 1440, height: 960 },
         launchOptions: {
           args: [
@@ -35,11 +35,4 @@ export default defineConfig({
       },
     },
   ],
-  webServer: {
-    command: 'node scripts/test-server.mjs',
-    url: 'http://127.0.0.1:8766/api/health',
-    reuseExistingServer: false,
-    timeout: 60000,
-    env: { STUDIO_PLUGIN_DIRS: resolve('examples/plugins') },
-  },
 });

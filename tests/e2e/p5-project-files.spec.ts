@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './studio-test';
 
 test('p5 loads local image and JSON paths plus a classic helper without external requests', async ({
   page,

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:net';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
-export async function startTestServer(port = 8766) {
+export async function startTestServer(port = 8766, pluginDirs = process.env.STUDIO_PLUGIN_DIRS) {
   await new Promise((accept, reject) => {
     const probe = createServer();
     probe.once('error', () =>
@@ -32,7 +32,12 @@ export async function startTestServer(port = 8766) {
     ['-m', 'uvicorn', 'backend.app:app', '--host', '127.0.0.1', '--port', String(port)],
     {
       cwd: root,
-      env: { ...process.env, STUDIO_DATA_DIR: data, STUDIO_NO_OPEN: '1' },
+      env: {
+        ...process.env,
+        STUDIO_DATA_DIR: data,
+        STUDIO_NO_OPEN: '1',
+        STUDIO_PLUGIN_DIRS: pluginDirs,
+      },
       stdio: ['ignore', 'pipe', 'pipe'],
       windowsHide: true,
     },

@@ -1,4 +1,4 @@
-import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
+import { documentEnd, test, expect, type APIRequestContext, type Page } from './studio-test';
 import { readFile } from 'node:fs/promises';
 
 const headers = { 'X-Studio-Request': '1' };
@@ -158,8 +158,7 @@ test('create, edit, save, render, inspect, export and reopen a real external SVG
   await expect(page.locator('.monaco-editor .view-lines')).toContainText('background');
   const editor = page.locator('.monaco-editor textarea').first();
   await page.locator('.monaco-editor .view-lines').click();
-  await editor.press(process.platform === 'darwin' ? 'Meta+Home' : 'Control+Home');
-  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A');
+  await editor.press('ControlOrMeta+a');
   await page.keyboard.press('Backspace');
   await expect
     .poll(() => page.locator('.monaco-editor .view-lines').textContent())
@@ -565,7 +564,7 @@ test('each file retains its own Monaco source and undo history across tab switch
   };
   const append = async (text: string) => {
     await lines.click();
-    await page.keyboard.press(process.platform === 'darwin' ? 'Meta+End' : 'Control+End');
+    await page.keyboard.press(documentEnd);
     await page.keyboard.insertText(text);
   };
   await open('alpha.txt');

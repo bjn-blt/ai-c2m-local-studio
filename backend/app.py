@@ -1210,8 +1210,12 @@ async def studio_frontend(requested: str):
         file = dist / "index.html"
     if not file.is_file():
         raise HTTPException(503, "Build the frontend with npm run build first")
+    # Module scripts (including the PDF worker) need a JavaScript MIME type.
+    # Windows registry associations can otherwise override Python's defaults.
+    javascript = file.suffix.lower() in {".js", ".mjs"}
     return FileResponse(
         file,
+        media_type="text/javascript" if javascript else None,
         headers={
             "X-Content-Type-Options": "nosniff",
             "Content-Security-Policy": "default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'",

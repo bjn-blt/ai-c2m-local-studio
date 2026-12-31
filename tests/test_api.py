@@ -15,6 +15,22 @@ def client(tmp_path, monkeypatch):
         yield client
 
 
+@pytest.mark.parametrize("name", ["index.js", "pdf.worker.min.mjs"])
+def test_frontend_modules_use_javascript_mime_even_with_bad_os_defaults(
+    client, tmp_path, monkeypatch, name
+):
+    monkeypatch.setattr(studio, "ROOT", tmp_path)
+    assets = tmp_path / "dist" / "assets"
+    assets.mkdir(parents=True)
+    (assets / name).write_text("export default 1", encoding="utf-8")
+    monkeypatch.setattr("starlette.responses.guess_type", lambda _: ("text/plain", None))
+
+    response = client.get(f"/assets/{name}")
+    assert response.status_code == 200
+    assert response.headers["content-type"].split(";")[0] == "text/javascript"
+    assert response.headers["x-content-type-options"] == "nosniff"
+
+
 def test_external_plugin_render_save_and_export(client):
     engines = client.get("/api/engines").json()["engines"]
     assert any(e["id"] == "svg-example" and e["available"] for e in engines)

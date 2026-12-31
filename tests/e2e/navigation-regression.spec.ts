@@ -1,4 +1,4 @@
-import { test, expect, type APIRequestContext, type Page } from '@playwright/test';
+import { test, expect, type APIRequestContext, type Page } from './studio-test';
 import { readFile } from 'node:fs/promises';
 
 const headers = { 'X-Studio-Request': '1' };
@@ -166,8 +166,7 @@ test('project ZIP export saves a dirty editor draft even with autosave switched 
   const source = '{"title":"Latest unsaved export draft"}';
   const editor = page.locator('.monaco-editor textarea').first();
   await page.locator('.monaco-editor .view-lines').click();
-  await editor.press(process.platform === 'darwin' ? 'Meta+Home' : 'Control+Home');
-  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+A' : 'Control+A');
+  await editor.press('ControlOrMeta+a');
   await page.keyboard.press('Backspace');
   await expect
     .poll(() => page.locator('.monaco-editor .view-lines').textContent())

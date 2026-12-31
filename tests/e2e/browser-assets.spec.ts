@@ -1,4 +1,4 @@
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Page } from './studio-test';
 import { readFile } from 'node:fs/promises';
 
 const headers = { 'X-Studio-Request': '1' };

@@ -1,4 +1,4 @@
-import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
+import { documentEnd, test, expect, type Page, type APIRequestContext } from './studio-test';
 
 const headers = { 'X-Studio-Request': '1' };
 test.beforeEach(async ({ request }) => {
@@ -247,7 +247,7 @@ test('AI multi-file approval preserves an unsaved draft in an inactive tab', asy
   await expect(page.locator('.active-tab')).toContainText('notes.txt');
   await expect(page.locator('.monaco-editor .view-lines')).toContainText('Saved notes.');
   await page.locator('.monaco-editor textarea').first().focus();
-  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+End' : 'Control+End');
+  await page.keyboard.press(documentEnd);
   await page.keyboard.insertText(' Unsaved personal draft.');
   await page
     .locator('.tabs')

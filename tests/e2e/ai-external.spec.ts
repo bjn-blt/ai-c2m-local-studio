@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './studio-test';
 
 const headers = { 'X-Studio-Request': '1' };
 const key = 'synthetic-browser-test-key';
